@@ -7,16 +7,12 @@
   };
 
   let {
-    root,
-    stickyTop = 0
+    root
   }: {
     /** Element containing the in-page links (e.g. `<a href="#maps">Heat maps</a>`). It is the only source of buttons. */
     root: ParentNode;
-    /** Distance in px from the top of the viewport at which the bar sticks (e.g. a fixed site header). */
-    stickyTop?: number;
   } = $props();
 
-  let navElement = $state<HTMLElement>();
   let carouselElement = $state<HTMLUListElement>();
   let activeLinkId = $state<string>();
   let isNavigating = $state(false);
@@ -97,23 +93,6 @@
     carouselElement.scrollTo({ left: centredScrollPosition, behavior: getScrollBehavior() });
   });
 
-  /* Sticky only works within the element's parent, and the nav's parent is the mount target (as tall as the nav).
-     So the mount target itself is made sticky: its parent is the full-height article body. */
-  $effect(() => {
-    const stickyHost = navElement?.parentElement;
-    if (!stickyHost) return;
-
-    stickyHost.style.position = 'sticky';
-    stickyHost.style.top = `${stickyTop}px`;
-    stickyHost.style.zIndex = '10';
-
-    return () => {
-      stickyHost.style.position = '';
-      stickyHost.style.top = '';
-      stickyHost.style.zIndex = '';
-    };
-  });
-
   /* Navigation ends when scroll events stop for a moment, or as soon as the user scrolls themselves */
   const finishNavigationWhenScrollSettles = () => {
     const settleDelayInMilliseconds = 150;
@@ -147,21 +126,15 @@
     isNavigating = true;
     finishNavigationWhenScrollSettles();
 
-    const stickyBarHeight = (navElement?.offsetHeight ?? 0) + stickyTop;
     const breathingSpace = 16;
-    const targetScrollPosition =
-      target.getBoundingClientRect().top + window.scrollY - stickyBarHeight - breathingSpace;
+    const targetScrollPosition = target.getBoundingClientRect().top + window.scrollY - breathingSpace;
 
     window.scrollTo({ top: targetScrollPosition, behavior: getScrollBehavior() });
   };
 </script>
 
 {#if pageLinks.length > 0}
-  <nav
-    class="on-this-page"
-    aria-label="On this page"
-    bind:this={navElement}
-  >
+  <nav class="on-this-page" aria-label="On this page">
     <!-- role="list" keeps the list semantics in Safari/VoiceOver, which drops them when list-style is none -->
     <!-- svelte-ignore a11y_no_redundant_roles -->
     <ul class="on-this-page__carousel" role="list" bind:this={carouselElement}>
@@ -185,14 +158,12 @@
 
 <style lang="scss">
   .on-this-page {
-    --on-this-page-background: #ffffff;
     --on-this-page-active-background: #99beeb;
     --on-this-page-active-text: #000000;
     --on-this-page-default-background: #f2f2f2;
     --on-this-page-default-text: #000000;
 
     :global([data-scheme='dark']) & {
-      --on-this-page-background: #0f0f0f;
       --on-this-page-active-background: #8fbfff;
       --on-this-page-active-text: #000000;
       --on-this-page-default-background: #272727;
@@ -201,7 +172,6 @@
 
     width: 100%;
     overflow: hidden;
-    background-color: var(--on-this-page-background);
   }
 
   .on-this-page__item {
