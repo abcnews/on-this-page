@@ -215,7 +215,7 @@
     margin: 0;
     display: flex;
     gap: 8px;
-    padding: 8px;
+    padding: 0 8px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;

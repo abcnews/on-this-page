@@ -19,6 +19,7 @@ const detachContents = (rangeElement: HTMLElement) => {
 
 const mountOnThisPage = (rangeElement: HTMLElement) => {
   rangeElement.classList.add('u-full');
+  rangeElement.style.margin = '0';
   mount(OnThisPage, {
     target: rangeElement,
     props: { root: detachContents(rangeElement) }
