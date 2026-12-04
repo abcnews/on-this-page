@@ -13,7 +13,6 @@ import OnThisPage from './components/OnThisPage/OnThisPage.svelte';
 const detachContents = (rangeElement: HTMLElement) => {
   const detachedContainer = document.createElement('div');
   detachedContainer.append(...rangeElement.childNodes);
-  console.log('onthispage', detachedContainer.innerHTML);
   return detachedContainer;
 };
 
