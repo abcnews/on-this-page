@@ -94,7 +94,7 @@
     justify-content: center;
     align-items: center;
     gap: 4px;
-    font-family: 'wclSans', sans-serif;
+    font-family: 'ABCSans', sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 700;
